@@ -1,0 +1,5 @@
+<div class="card"><div class="card-body p-4">
+  <h1 class="h4 mb-4">Recuperar contraseña</h1>
+  <form method="post"><?= csrf() . campo('correo', 'Tu correo', 'email') ?><button class="btn btn-primary w-100">Enviar enlace</button></form>
+  <a class="d-block mt-3 text-center" href="<?= url('login') ?>">Volver</a>
+</div></div>

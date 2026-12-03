@@ -1,0 +1,7 @@
+<?php
+if (usuario()['rol'] === 'docente') echo '<div class="card mb-3"><div class="card-body">Esta semana<div class="numero">' . "$v de $m h" . '</div>Te faltan ' . max(0, $m - $v) . ' h</div></div>';
+tabla(['Fecha', 'Hora', 'Alumno', 'Tema', 'Estado', ''], array_map(fn($t) => [fecha($t['fecha']), hora($t['inicio']), e($t['nombre']), e($t['tema']), insignia($t['estado']),
+    ($t['estado'] === 'solicitada' ? boton('x', 'Confirmar', ['id' => $t['id'], 'estado' => 'confirmada']) : '')
+    . ($t['estado'] === 'confirmada' ? boton('x', 'Validar asistencia', ['id' => $t['id'], 'estado' => 'validada'], 'success') : '')
+    . (in_array($t['estado'], ['solicitada', 'confirmada'], true) ? boton('x', 'Cancelar', ['id' => $t['id'], 'estado' => 'cancelada'], 'outline-danger', '¿Cancelar esta tutoría?') : '')],
+    $tutorias));

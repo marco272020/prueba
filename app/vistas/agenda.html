@@ -1,0 +1,7 @@
+<div class="card mb-3"><div class="card-body"><form method="post" class="row"><?= csrf() ?>
+  <div class="col-md-4"><?= campo('titulo', 'Título') ?></div><div class="col-md-2"><?= lista('tipo', 'Tipo', $tipos) ?></div>
+  <div class="col-md-3"><?= campo('inicio', 'Desde', 'date') ?></div><div class="col-md-3"><?= campo('fin', 'Hasta', 'date') ?></div>
+  <div><button class="btn btn-primary">Agregar</button></div></form></div></div>
+<div class="card mb-3"><div class="card-body"><div id="calendario"></div></div></div>
+<?php tabla(['Evento', 'Tipo', 'Desde', 'Hasta', ''], array_map(fn($x) => [e($x['titulo']), $tipos[$x['tipo']], fecha($x['inicio']), fecha($x['fin']),
+    boton('borrar', 'Borrar', ['id' => $x['id']], 'outline-danger', '¿Borrar este evento?')], $eventos)); ?>

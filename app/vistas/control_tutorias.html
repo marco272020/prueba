@@ -1,0 +1,4 @@
+<?php
+echo '<p>Semana del ' . fecha($lunes) . ' al ' . fecha($domingo) . '. Cada sesión validada cuenta 1 hora.</p>';
+tabla(['Docente', 'Meta', 'Validadas', 'Faltan'], array_map(fn($d) => [e($d['nombre']), $d['cuota_tutorias'] . ' h', $d['v'] . ' h', max(0, $d['cuota_tutorias'] - $d['v']) . ' h'],
+    $docentes));

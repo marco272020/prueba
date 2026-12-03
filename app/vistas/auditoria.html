@@ -1,0 +1,14 @@
+<h2 class="h5">Historial de cambios</h2>
+<?php tabla(['Fecha', 'Usuario', 'Acción', 'Detalle'], array_map(fn($a) => [fecha($a['fecha'], true), e($a['nombre'] ?? 'Sistema'), e($a['accion']), e($a['detalle'])],
+    $cambios)); ?>
+<h2 class="h5 mt-4">Horarios</h2>
+<?php tabla(['Periodo', 'Estado', 'Clases'], array_map(fn($p) => [e($p['nombre']), $p['publicado'] ? 'Publicado' : 'Borrador', $p['n']],
+    $horarios)); ?>
+<h2 class="h5 mt-4">Fondos</h2>
+<?php tabla(['Tipo', 'Total'], array_map(fn($f) => [e(ucfirst($f['tipo'])), dinero($f['t'])], $fondos)); ?>
+<h2 class="h5 mt-4">Proyectos de alumnos</h2>
+<?php tabla(['Alumno', 'Proyecto', 'Estado'], array_map(fn($p) => [e($p['nombre']), e($p['titulo']), insignia($p['estado'])],
+    $proyectos)); ?>
+<h2 class="h5 mt-4">Correos</h2>
+<?php tabla(['Fecha', 'Para', 'Asunto', 'Estado'], array_map(fn($c) => [fecha($c['creado'], true), e($c['para']), e($c['asunto']), insignia($c['estado'])],
+    $correos)); ?>

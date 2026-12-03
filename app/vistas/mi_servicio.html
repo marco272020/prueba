@@ -1,0 +1,3 @@
+<div class="card mb-3"><div class="card-body"><div class="numero"><?= "$h de {$s['meta']} h" ?></div>Titulación: <?= insignia($s['titulacion']) ?></div></div>
+<div class="card mb-3"><div class="card-body"><h2 class="h5">Reporte mensual</h2><form method="post"><?= csrf() . campo('mes', 'Mes', 'month', date('Y-m')) . campo('horas', 'Horas', 'number', '', 'min="1" max="200" required') . campo('descripcion', 'Qué hiciste', 'textarea') ?><button class="btn btn-primary">Enviar</button></form></div></div>
+<?php tabla(['Mes', 'Horas', 'Qué hice', 'Estado'], array_map(fn($r) => [e($r['mes']), $r['horas'], e($r['descripcion']), insignia($r['estado'])], $reportes)); ?>

@@ -1,0 +1,6 @@
+<div class="row g-3"><div class="col-lg-8"><h2 class="h5">Avisos</h2>
+<?php foreach ($avisos as $a): ?>
+  <div class="card mb-3"><div class="card-body"><span class="badge text-bg-primary"><?= e(ucfirst($a['tipo'])) ?></span><h3 class="h6 mt-2"><?= e($a['titulo']) ?></h3><p><?= nl2br(e($a['contenido'])) ?></p><?= $a['cierra'] ? 'Cierra: ' . fecha($a['cierra']) : '' ?></div></div>
+<?php endforeach ?></div>
+<div class="col-lg-4"><h2 class="h5">Próximas entregas</h2><?php tabla(['Tarea', 'Límite'], array_map(fn($p) => [e($p['titulo']), fecha($p['limite'], true)], $pend), 'Nada pendiente.'); ?>
+<h2 class="h5">Próximos eventos</h2><?php tabla(['Evento', 'Fecha'], array_map(fn($p) => [e($p['titulo']), fecha($p['inicio'])], $ev)); ?></div></div>

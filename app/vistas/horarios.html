@@ -1,0 +1,24 @@
+<div class="d-flex flex-wrap gap-3 align-items-center mb-3"><span><?= e($per['nombre']) ?>: <strong><?= $per['publicado'] ? 'Publicado' : 'Borrador' ?></strong></span>
+  <?= boton('publicar', $per['publicado'] ? 'Ocultar' : 'Publicar horarios', [], 'success', '¿Cambiar la publicación de todos los horarios?') ?></div>
+<form class="mb-3"><input type="hidden" name="p" value="horarios"><?= lista('docente', 'Docente', ['' => 'Elige'] + $docentes, $doc, 'data-auto') ?></form>
+<?php if (isset($docentes[$doc])):
+    $cl = clases('docente_id', $doc, false);
+    $libres = [];
+    foreach ($disponibles as $l) {
+        if (empty($cl[$l['dia']][$l['bloque_id']])) { $libres[$l['dia'] . '-' . $l['bloque_id']] = DIAS[$l['dia']] . ' ' . hora($l['inicio']); }
+    } ?>
+  <?php if (!$libres): ?><div class="alert alert-info">Este docente no tiene horas libres marcadas.</div><?php else: ?>
+  <div class="card mb-3"><div class="card-body"><form method="post" class="row"><?= csrf() ?><input type="hidden" name="accion" value="asignar">
+    <div class="col-md-3"><?= lista('lugar', 'Hora libre', $libres) ?></div>
+    <div class="col-md-3"><?= lista('materia', 'Materia', $materias) ?></div>
+    <div class="col-md-3"><?= lista('grupo', 'Grupo', $grupos) ?></div>
+    <div class="col-md-3"><?= lista('aula', 'Aula', $aulas) ?></div>
+    <div><button class="btn btn-primary">Asignar clase</button></div></form></div></div>
+  <?php endif;
+    cuadricula(function (int $d, int $b) use ($cl, $libres): string {
+        if ($c = $cl[$d][$b] ?? null) {
+            return '<div class="clase"><strong>' . e($c['materia']) . '</strong><br>' . e($c['grupo'] . ' · ' . $c['aula']) . '<br>' . boton('quitar', 'Quitar', ['id' => $c['id']], 'outline-danger', '¿Quitar esta clase?') . '</div>';
+        }
+        return isset($libres["$d-$b"]) ? '<span class="text-success">Libre</span>' : '<span class="vacia">—</span>';
+    });
+endif ?>

@@ -1,0 +1,12 @@
+<p>Saldo de prueba: <strong><?= dinero($saldo) ?></strong> · Carrito: <strong id="total-carrito"><?= array_sum($_SESSION['carrito']) ?></strong> <a href="<?= e(url('tienda', ['v' => time()])) ?>#carrito">Ver carrito</a></p>
+<div class="row g-3">
+<?php foreach ($productos as $p): ?>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="small text-secondary"><?= e($p['tienda']) ?></div><strong><?= e($p['nombre']) ?></strong><div class="numero fs-4"><?= dinero($p['precio']) ?></div><div class="small mb-2">Quedan <?= $p['existencias'] ?></div>
+    <form method="post" action="<?= url('tienda') ?>" data-carrito><?= csrf() ?><input type="hidden" name="accion" value="agregar"><input type="hidden" name="id" value="<?= $p['id'] ?>"><button class="btn btn-sm btn-primary w-100">Agregar</button></form></div></div></div>
+<?php endforeach ?></div>
+<h2 class="h5 mt-4" id="carrito">Carrito</h2>
+<?php tabla(['Producto', 'Cantidad', 'Total', ''], $car, 'Está vacío. Si acabas de agregar algo, toca "Ver carrito".');
+if ($car): ?><p><strong>Total: <?= dinero($total) ?></strong></p><form method="post"><?= csrf() ?><input type="hidden" name="accion" value="pagar"><?= campo('recoger', '¿Cuándo lo recoges?', 'datetime-local') ?><button class="btn btn-success">Pagar con saldo de prueba</button></form><?php endif ?>
+<h2 class="h5 mt-4">Mis pedidos</h2>
+<?php tabla(['Pedido', 'Tienda', 'Total', 'Recoger', 'Estado'], array_map(fn($p) => ['#' . $p['id'], e($p['nombre']), dinero($p['total']), fecha($p['recoger'], true), insignia($p['estado'])],
+    $pedidos)); ?>

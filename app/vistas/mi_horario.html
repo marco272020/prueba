@@ -1,0 +1,6 @@
+<?php
+if (!$cl) { echo '<div class="alert alert-info">Todavía no hay un horario publicado para ti.</div>'; }
+horario_html($cl, true);
+echo '<h2 class="h5 mt-4">Próximas tutorías</h2>';
+tabla(['Fecha', 'Hora', 'Alumno', 'Tema'], array_map(fn($t) => [fecha($t['fecha']), hora($t['inicio']), e($t['nombre']), e($t['tema'])],
+    $proximas));

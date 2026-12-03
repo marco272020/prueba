@@ -1,0 +1,4 @@
+<p><?= e($per['nombre']) ?>. <?= $cerrado ? 'Los horarios ya se publicaron: ya no se puede cambiar.' : 'Marca las horas en las que puedes dar clase o tutoría.' ?></p>
+<form method="post"><?= csrf() ?>
+<?php cuadricula(fn(int $d, int $b) => '<label class="casilla"><input type="checkbox" name="m[]" value="' . "$d-$b" . '"' . (isset($mias["$d-$b"]) ? ' checked' : '') . ($cerrado ? ' disabled' : '') . '> Libre</label>'); ?>
+<button class="btn btn-primary mt-3" <?= $cerrado ? 'disabled' : '' ?>>Guardar</button></form>

@@ -1,0 +1,11 @@
+<h2 class="h5">Reportes por revisar</h2>
+<?php tabla(['Alumno', 'Mes', 'Horas', 'Qué hizo', ''], array_map(fn($r) => [e($r['nombre']), e($r['mes']), $r['horas'], e($r['descripcion']),
+    boton('rev', 'Validar', ['id' => $r['id'], 'estado' => 'validado'], 'success') . boton('rev', 'Rechazar', ['id' => $r['id'], 'estado' => 'rechazado'], 'outline-danger')],
+    $reportes), 'Nada por revisar.'); ?>
+<h2 class="h5 mt-4">Avance por alumno</h2>
+<?php foreach ($avances as $s): ?>
+<div class="card mb-2"><div class="card-body"><strong><?= e($s['nombre']) ?></strong> · <?= $s['h'] ?> de <?= $s['meta'] ?> horas
+  <form method="post" class="row mt-2"><?= csrf() ?><input type="hidden" name="accion" value="meta"><input type="hidden" name="alumno" value="<?= $s['alumno_id'] ?>">
+    <div class="col-md-4"><?= campo('meta', 'Meta de horas', 'number', $s['meta'], 'min="1" required') ?></div>
+    <div class="col-md-4"><?= lista('titulacion', 'Titulación', $est, $s['titulacion']) ?></div><div><button class="btn btn-sm btn-primary">Guardar</button></div></form></div></div>
+<?php endforeach ?>

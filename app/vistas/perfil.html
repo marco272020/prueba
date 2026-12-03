@@ -1,0 +1,14 @@
+<div class="row g-3">
+  <div class="col-12 col-lg-6"><div class="card"><div class="card-body">
+    <h2 class="h5">Mis datos</h2><p><?= e($u['nombre']) ?><?= $u['matricula'] ? ' · Matrícula ' . e($u['matricula']) : '' ?></p>
+    <form method="post"><?= csrf() ?><input type="hidden" name="accion" value="datos">
+      <?= campo('correo', 'Correo para recibir avisos', 'email', $u['correo']) . campo('telefono', 'Teléfono (opcional)', 'tel', $u['telefono'], '')
+        . campo('clave_actual', 'Contraseña actual', 'password') ?><button class="btn btn-primary">Guardar</button></form>
+  </div></div></div>
+  <div class="col-12 col-lg-6"><div class="card"><div class="card-body">
+    <h2 class="h5">Cambiar contraseña</h2>
+    <form method="post"><?= csrf() ?><input type="hidden" name="accion" value="clave">
+      <?= campo('clave_actual', 'Contraseña actual', 'password') . campo('clave_nueva', 'Nueva (mínimo 8)', 'password', '', 'required minlength="8"') ?>
+      <button class="btn btn-primary">Cambiar</button></form>
+  </div></div></div>
+</div>

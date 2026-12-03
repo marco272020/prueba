@@ -1,0 +1,14 @@
+<?php
+foreach ($actividades as $a): ?>
+<div class="card mb-3"><div class="card-body"><h2 class="h5"><?= e($a['titulo']) ?></h2><p><?= e($a['materia']) ?> · Límite: <?= fecha($a['limite'], true) ?></p><p><?= nl2br(e($a['descripcion'])) ?></p>
+  <?php if ($a['rubrica']): ?><p><strong>Cómo se califica:</strong> <?= nl2br(e($a['rubrica'])) ?></p><?php endif ?>
+  <?php if ($a['nota'] !== null): ?><p><strong>Calificación: <?= e($a['nota']) ?></strong> <?= e($a['comentario']) ?></p><?php endif ?>
+  <?php if ($a['entrega']): ?><p>Entregado: <a href="<?= url('descarga', ['id' => $a['entrega']]) ?>"><?= e($a['nombre_original']) ?></a></p><?php endif ?>
+  <?php if ($a['limite'] >= date('Y-m-d H:i:s')): ?><form method="post" enctype="multipart/form-data"><?= csrf() ?><input type="hidden" name="id" value="<?= $a['id'] ?>">
+    <?= campo('archivo', 'Archivo (máximo 10 MB)', 'file') ?><button class="btn btn-primary"><?= $a['entrega'] ? 'Reemplazar' : 'Entregar' ?></button></form><?php endif ?></div></div>
+<?php endforeach ?>
+<h2 class="h5 mt-4">Mis proyectos</h2>
+<div class="card mb-3"><div class="card-body"><form method="post"><?= csrf() ?><input type="hidden" name="accion" value="proyecto"><?= campo('titulo', 'Título') . campo('descripcion', 'Descripción', 'textarea') ?><button class="btn btn-primary">Crear proyecto</button></form></div></div>
+<?php foreach ($proyectos as $p): ?>
+<div class="card mb-2"><div class="card-body"><strong><?= e($p['titulo']) ?></strong><p><?= nl2br(e($p['descripcion'])) ?></p><form method="post"><?= csrf() ?><input type="hidden" name="accion" value="estado"><input type="hidden" name="id" value="<?= $p['id'] ?>"><?= lista('estado', 'Estado', $est, $p['estado']) ?><button class="btn btn-sm btn-primary">Guardar</button></form></div></div>
+<?php endforeach ?>

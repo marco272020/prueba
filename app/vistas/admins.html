@@ -1,0 +1,14 @@
+<div class="card mb-3"><div class="card-body"><h2 class="h5">Nueva cuenta</h2>
+  <form method="post" class="row"><?= csrf() ?><input type="hidden" name="accion" value="alta">
+    <div class="col-md-4"><?= campo('nombre', 'Nombre') ?></div><div class="col-md-4"><?= campo('correo', 'Correo', 'email') ?></div>
+    <div class="col-md-4"><?= lista('rol', 'Área', ['vinculacion' => 'Vinculación', 'administracion' => 'Administración']) ?></div>
+    <div><button class="btn btn-primary">Crear</button></div></form></div></div>
+<?php foreach ($administradores as $a):
+    $tiene = $a['permisos'] === null ? array_keys($paginas($a['rol'])) : (json_decode($a['permisos'], true) ?: []); ?>
+  <div class="card mb-3"><div class="card-body"><h2 class="h6"><?= e($a['nombre']) ?> · <?= e($a['rol']) ?> <?= $a['activo'] ? '' : '(de baja)' ?></h2><p><?= e($a['correo']) ?></p>
+    <form method="post" class="mb-2"><?= csrf() ?><input type="hidden" name="accion" value="permisos"><input type="hidden" name="id" value="<?= $a['id'] ?>">
+      <?php foreach ($paginas($a['rol']) as $p => $r): ?><label class="casilla"><input type="checkbox" name="p[]" value="<?= $p ?>" <?= in_array($p, $tiene, true) ? 'checked' : '' ?>> <?= e($r['titulo']) ?></label><?php endforeach ?>
+      <button class="btn btn-sm btn-primary">Guardar permisos</button></form>
+    <?= boton('estado', $a['activo'] ? 'Dar de baja' : 'Reactivar', ['id' => $a['id']], 'outline-danger', '¿Cambiar el estado de esta cuenta?') ?>
+  </div></div>
+<?php endforeach ?>

@@ -1,0 +1,9 @@
+<?php
+foreach ($tiendas as $t): ?>
+<div class="card mb-3"><div class="card-body"><h2 class="h5"><?= e($t['nombre']) ?> <?= insignia($t['estado']) ?></h2>
+  <p><?= e($t['alumno']) ?>: <?= e($t['descripcion']) ?></p>
+  <?php if ($t['estado'] !== 'activa') { echo boton('decidir', 'Aprobar', ['id' => $t['id'], 'estado' => 'activa'], 'success'); } ?>
+  <?php if ($t['estado'] !== 'rechazada'): ?><form method="post" class="mt-2"><?= csrf() ?><input type="hidden" name="id" value="<?= $t['id'] ?>"><input type="hidden" name="estado" value="rechazada">
+    <?= campo('motivo', 'Motivo del rechazo') ?><button class="btn btn-sm btn-outline-danger">Rechazar</button></form><?php endif ?>
+</div></div>
+<?php endforeach ?>

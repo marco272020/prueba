@@ -1,0 +1,8 @@
+<div class="row g-3 mb-3"><?php foreach (['Ingresos' => $s['ingreso'] ?? 0, 'Egresos' => $s['egreso'] ?? 0, 'Disponible' => ($s['ingreso'] ?? 0) - ($s['egreso'] ?? 0), 'Presupuestos' => $s['presupuesto'] ?? 0] as $t => $v): ?>
+  <div class="col-6 col-lg-3"><div class="card"><div class="card-body"><?= $t ?><div class="numero fs-4"><?= dinero($v) ?></div></div></div></div><?php endforeach ?></div>
+<div class="row g-3 mb-3"><div class="col-md-6"><div class="card"><div class="card-body"><h2 class="h5">Nuevo registro</h2><form method="post"><?= csrf() ?>
+  <?= lista('tipo', 'Tipo', ['ingreso' => 'Ingreso', 'egreso' => 'Egreso', 'presupuesto' => 'Presupuesto']) . campo('concepto', 'Concepto') . campo('monto', 'Cantidad', 'number', '', 'step="0.01" min="0.01" required') . campo('fecha', 'Fecha', 'date', date('Y-m-d')) ?>
+  <button class="btn btn-primary">Guardar</button></form></div></div></div>
+<div class="col-md-6"><div class="card"><div class="card-body"><h2 class="h5">Recargar saldo de prueba</h2><form method="post"><?= csrf() ?><input type="hidden" name="accion" value="recarga">
+  <?= campo('matricula', 'Matrícula') . campo('monto', 'Cantidad', 'number', '', 'step="0.01" min="0.01" max="5000" required') ?><button class="btn btn-primary">Recargar</button></form></div></div></div></div>
+<?php tabla(['Fecha', 'Tipo', 'Concepto', 'Cantidad'], array_map(fn($f) => [fecha($f['fecha']), e(ucfirst($f['tipo'])), e($f['concepto']), dinero($f['monto'])], $registros)); ?>

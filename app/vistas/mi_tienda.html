@@ -1,0 +1,20 @@
+<?php
+if (!$t || $t['estado'] === 'rechazada'): ?>
+<?php if ($t): ?><div class="alert alert-danger">Rechazada: <?= e($t['motivo']) ?>. Corrige y vuelve a enviarla.</div><?php endif ?>
+<div class="card"><div class="card-body"><h2 class="h5">Solicitar tienda</h2><form method="post"><?= csrf() ?><input type="hidden" name="accion" value="solicitar"><?= campo('nombre', 'Nombre', 'text', $t['nombre'] ?? '') . campo('descripcion', 'Qué vas a vender', 'textarea', $t['descripcion'] ?? '') ?><button class="btn btn-primary">Enviar solicitud</button></form></div></div>
+<?php else: ?>
+<h2 class="h5"><?= e($t['nombre']) ?> <?= insignia($t['estado']) ?></h2>
+<?php if ($t['estado'] === 'pendiente'): ?><div class="alert alert-info">Administración debe aprobarla antes de que otros la vean.</div><?php endif ?>
+<div class="card mb-3"><div class="card-body"><h3 class="h6">Nuevo producto</h3><form method="post" class="row"><?= csrf() ?><input type="hidden" name="accion" value="producto">
+<div class="col-md-4"><?= campo('nombre', 'Nombre') ?></div><div class="col-md-4"><?= campo('precio', 'Precio', 'number', '', 'step="0.01" min="0.01" required') ?></div><div class="col-md-4"><?= campo('existencias', 'Cuántos hay', 'number', '', 'min="0" required') ?></div><div><button class="btn btn-primary">Agregar</button></div></form></div></div>
+<?php foreach ($productos as $p): ?>
+<div class="card mb-2"><div class="card-body"><strong><?= e($p['nombre']) ?></strong><form method="post" class="row"><?= csrf() ?><input type="hidden" name="accion" value="editar"><input type="hidden" name="id" value="<?= $p['id'] ?>">
+<div class="col-6"><?= campo('precio', 'Precio', 'number', $p['precio'], 'step="0.01" min="0.01" required') ?></div><div class="col-6"><?= campo('existencias', 'Cuántos hay', 'number', $p['existencias'], 'min="0" required') ?></div>
+<div><label class="casilla"><input type="checkbox" name="activo" <?= $p['activo'] ? 'checked' : '' ?>> A la venta</label><button class="btn btn-sm btn-primary">Guardar</button></div></form></div></div>
+<?php endforeach ?>
+<h3 class="h5 mt-4">Pedidos recibidos</h3>
+<?php tabla(['Pedido', 'Alumno', 'Productos', 'Total', 'Recoger', 'Estado', ''], array_map(fn($p) => ['#' . $p['id'], e($p['nombre']), e($p['det']), dinero($p['total']), fecha($p['recoger'], true), insignia($p['estado']),
+    ($p['estado'] === 'pagado' ? boton('pedido', 'Listo', ['id' => $p['id'], 'estado' => 'listo']) : '') . ($p['estado'] === 'listo' ? boton('pedido', 'Entregado', ['id' => $p['id'], 'estado' => 'entregado'], 'success') : '')
+    . (in_array($p['estado'], ['pagado', 'listo'], true) ? boton('pedido', 'Cancelar', ['id' => $p['id'], 'estado' => 'cancelado'], 'outline-danger', '¿Cancelar y devolver el saldo?') : '')],
+    $pedidos));
+endif ?>

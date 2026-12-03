@@ -1,0 +1,7 @@
+<div class="card mb-3"><div class="card-body"><form class="row"><input type="hidden" name="p" value="tutorias">
+<div class="col-md-6"><?= lista('docente', 'Docente o compañero', $docentes, $doc) ?></div><div class="col-md-6"><?= campo('fecha', 'Día', 'date', $f, 'required min="' . date('Y-m-d') . '"') ?></div><div><button class="btn btn-outline-primary">Buscar horas</button></div></form>
+<?php if ($f && $libres): ?><hr><form method="post"><?= csrf() . lista('bloque', 'Hora libre', $libres) . campo('tema', 'Tema') ?><button class="btn btn-primary">Agendar</button></form>
+<?php elseif ($f): ?><p class="mt-3">No hay horas libres ese día.</p><?php endif ?></div></div>
+<?php tabla(['Fecha', 'Hora', 'Tutor', 'Tema', 'Estado', ''], array_map(fn($t) => [fecha($t['fecha']), hora($t['inicio']), e($t['nombre']), e($t['tema']), insignia($t['estado']),
+    in_array($t['estado'], ['solicitada', 'confirmada'], true) ? boton('cancelar', 'Cancelar', ['id' => $t['id']], 'outline-danger', '¿Cancelar?') : ''],
+    $misTutorias)); ?>

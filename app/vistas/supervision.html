@@ -1,0 +1,6 @@
+<p class="text-secondary">Solo lectura: aquí no se puede cambiar nada.</p>
+<form class="mb-3"><input type="hidden" name="p" value="supervision">
+  <?= lista('v', 'Qué quieres ver', array_map(fn($x) => $x[0], $vistas), $v, 'data-auto') ?></form>
+<?php
+$d = $registros;
+tabla(array_map(fn($k) => ucfirst($k), array_keys($d[0] ?? [])), array_map(fn($f) => array_map('e', $f), $d));

@@ -1,0 +1,8 @@
+<form class="mb-3"><input type="hidden" name="p" value="calificaciones"><?= lista('a', 'Actividad', ['' => 'Elige'] + $acts, $a, 'data-auto') ?></form>
+<?php if (isset($acts[$a])) {
+    foreach ($alumnos as $u): ?>
+<div class="card mb-2"><div class="card-body"><strong><?= e($u['nombre']) ?></strong> <?= $u['entrega'] ? '<a href="' . url('descarga', ['id' => $u['entrega']]) . '">Ver entrega</a>' : '(sin entrega)' ?>
+<form method="post" class="row mt-2"><?= csrf() ?><input type="hidden" name="alumno" value="<?= $u['id'] ?>">
+<div class="col-md-3"><?= campo('nota', 'Calificación', 'number', $u['nota'], 'min="0" max="10" step="0.1" required') ?></div><div class="col-md-6"><?= campo('comentario', 'Comentario', 'text', $u['comentario'], '') ?></div>
+<div><button class="btn btn-sm btn-primary">Guardar</button></div></form></div></div>
+<?php endforeach; } ?>
