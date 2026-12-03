@@ -1,6 +1,28 @@
-<div class="row g-3"><div class="col-lg-8"><h2 class="h5">Avisos</h2>
-<?php foreach ($avisos as $a): ?>
-  <div class="card mb-3"><div class="card-body"><span class="badge text-bg-primary"><?= e(ucfirst($a['tipo'])) ?></span><h3 class="h6 mt-2"><?= e($a['titulo']) ?></h3><p><?= nl2br(e($a['contenido'])) ?></p><?= $a['cierra'] ? 'Cierra: ' . fecha($a['cierra']) : '' ?></div></div>
-<?php endforeach ?></div>
-<div class="col-lg-4"><h2 class="h5">Próximas entregas</h2><?php tabla(['Tarea', 'Límite'], array_map(fn($p) => [e($p['titulo']), fecha($p['limite'], true)], $pend), 'Nada pendiente.'); ?>
-<h2 class="h5">Próximos eventos</h2><?php tabla(['Evento', 'Fecha'], array_map(fn($p) => [e($p['titulo']), fecha($p['inicio'])], $ev)); ?></div></div>
+<section class="saludo">
+  <div><h2>Hola, <?= e(usuario()['nombre']) ?></h2>
+    <p><?= $pend ? 'Tu próxima entrega es <b>' . e($pend[0]['titulo']) . '</b>, el ' . fecha($pend[0]['limite'], true) . '.' : 'No tienes tareas pendientes.' ?></p></div>
+  <a class="btn btn-light" href="<?= url('tareas') ?>">Ver mis tareas</a>
+</section>
+<div class="accesos">
+  <a href="<?= url('horario') ?>"><i class="bi bi-calendar3"></i><b>Mi horario</b><span><?= $clasesHoy ? $clasesHoy . ' clases hoy' : 'Sin clases hoy' ?></span></a>
+  <a href="<?= url('tutorias') ?>"><i class="bi bi-chat-dots"></i><b>Tutorías</b><span>Agendar una hora</span></a>
+  <a href="<?= url('tienda') ?>"><i class="bi bi-cart3"></i><b>Tienda</b><span>Saldo: <?= dinero($saldo) ?></span></a>
+  <a href="<?= url('mi_servicio') ?>"><i class="bi bi-mortarboard"></i><b>Servicio social</b><span><?= $horasServicio ?> horas validadas</span></a>
+</div>
+<div class="row g-4">
+  <div class="col-lg-7"><h2 class="h5">Avisos</h2>
+    <?php if (!$avisos): ?><p class="text-secondary">No hay avisos nuevos.</p><?php endif ?>
+    <?php foreach ($avisos as $a): ?>
+      <article class="card mb-3"><div class="card-body"><span class="etiqueta"><?= e(ucfirst($a['tipo'])) ?></span>
+        <h3 class="h6 mt-2"><?= e($a['titulo']) ?></h3><p class="mb-1"><?= nl2br(e($a['contenido'])) ?></p>
+        <?php if ($a['cierra']): ?><small class="text-secondary">Cierra el <?= fecha($a['cierra']) ?></small><?php endif ?></div></article>
+    <?php endforeach ?></div>
+  <div class="col-lg-5">
+    <h2 class="h5">Próximas entregas</h2>
+    <ul class="lista-fechas"><?php foreach ($pend as $p): ?><li><b><?= e($p['titulo']) ?></b><span><?= fecha($p['limite'], true) ?></span></li><?php endforeach ?>
+      <?php if (!$pend): ?><li><span>Nada pendiente.</span></li><?php endif ?></ul>
+    <h2 class="h5 mt-4">Próximos eventos</h2>
+    <ul class="lista-fechas"><?php foreach ($ev as $p): ?><li><b><?= e($p['titulo']) ?></b><span><?= fecha($p['inicio']) ?></span></li><?php endforeach ?>
+      <?php if (!$ev): ?><li><span>No hay eventos próximos.</span></li><?php endif ?></ul>
+  </div>
+</div>

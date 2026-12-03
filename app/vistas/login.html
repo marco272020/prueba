@@ -1,9 +1,10 @@
-<div class="card"><div class="card-body p-4">
-  <h1 class="h4 mb-4">Plataforma Escolar</h1>
+<div class="card"><div class="card-body p-4 p-sm-5">
+  <h1 class="h3">Hola de nuevo</h1>
+  <p class="text-secondary mb-4">Entra con tu correo escolar.</p>
   <form method="post"><?= csrf() ?>
-    <?= campo('correo', 'Correo', 'email', '', 'required autocomplete="username"') ?>
+    <?= campo('correo', 'Correo', 'email', '', 'required autofocus autocomplete="username" placeholder="nombre@escuela.mx"') ?>
     <?= campo('clave', 'Contraseña', 'password', '', 'required autocomplete="current-password"') ?>
     <button class="btn btn-primary w-100">Entrar</button>
   </form>
-  <a class="d-block mt-3 text-center" href="<?= url('olvide') ?>">Olvidé mi contraseña</a>
+  <a class="d-block mt-4 text-center" href="<?= url('olvide') ?>">Olvidé mi contraseña</a>
 </div></div>

@@ -40,3 +40,52 @@ if (cal && window.FullCalendar) {
     events: 'index.php?p=api_eventos',
   }).render();
 }
+
+// Formularios de alta: se muestran solo al tocar el botón.
+document.querySelectorAll('.principal .card').forEach((tarjeta) => {
+  const titulo = tarjeta.querySelector('h2, h3');
+  const form = tarjeta.querySelector('form');
+  if (!titulo || !form || !/^Nuev/.test(titulo.textContent.trim()) || tarjeta.closest('.row')) return;
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = 'btn btn-primary mb-3';
+  boton.setAttribute('aria-expanded', 'false');
+  boton.innerHTML = '<i class="bi bi-plus-lg me-2"></i>';
+  boton.append(titulo.textContent.trim());
+  tarjeta.hidden = true;
+  boton.addEventListener('click', () => {
+    tarjeta.hidden = !tarjeta.hidden;
+    boton.setAttribute('aria-expanded', String(!tarjeta.hidden));
+    if (!tarjeta.hidden) form.querySelector('input:not([type=hidden]), select, textarea')?.focus();
+  });
+  tarjeta.before(boton);
+});
+
+// Botón para ver la contraseña.
+document.querySelectorAll('input[type=password]').forEach((campo) => {
+  const caja = document.createElement('div');
+  caja.className = 'clave';
+  campo.replaceWith(caja);
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.textContent = 'Mostrar';
+  boton.addEventListener('click', () => {
+    const oculta = campo.type === 'password';
+    campo.type = oculta ? 'text' : 'password';
+    boton.textContent = oculta ? 'Ocultar' : 'Mostrar';
+  });
+  caja.append(campo, boton);
+});
+
+// Alumno o docente: muestra solo los campos que le tocan.
+const tipo = document.querySelector('select[name=rol]');
+const cuota = document.querySelector('input[name=cuota]');
+if (tipo && cuota) {
+  const ajustar = () => {
+    const alumno = tipo.value === 'alumno';
+    ['matricula', 'grupo_id'].forEach((n) => { document.querySelector(`[name=${n}]`).closest('.col-md-3').hidden = !alumno; });
+    cuota.closest('.col-md-3').hidden = alumno;
+  };
+  tipo.addEventListener('change', ajustar);
+  ajustar();
+}

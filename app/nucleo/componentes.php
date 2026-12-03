@@ -12,7 +12,7 @@ function insignia(string $estado): string
 /** Tabla que en celular se convierte en tarjetas. Las celdas ya deben venir escapadas. */
 function tabla(array $titulos, array $filas, string $vacio = 'Todavía no hay registros.'): void
 {
-    if (!$filas) { echo '<p class="text-secondary">' . e($vacio) . '</p>'; return; }
+    if (!$filas) { echo '<p class="vacio">' . e($vacio) . '</p>'; return; }
     echo '<table class="table tabla-movil align-middle"><thead><tr>';
     foreach ($titulos as $t) { echo '<th>' . e($t) . '</th>'; }
     echo '</tr></thead><tbody>';

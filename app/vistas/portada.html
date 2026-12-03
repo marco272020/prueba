@@ -1,23 +1,32 @@
 <section class="portada">
   <div>
-    <h1>Tu vida escolar en un solo lugar</h1>
-    <p class="lead">Consulta tu horario, entrega tareas, agenda tutorías y compra en las tiendas de tus compañeros.</p>
-    <a class="btn btn-warning btn-lg" href="<?= url('login') ?>">Entrar a mi cuenta</a>
+    <h1>Tu vida escolar, en un solo lugar</h1>
+    <p class="lead">Horario, tareas, tutorías y pedidos. Todo en una página fácil de usar desde tu celular o computadora.</p>
+    <a class="btn btn-primary btn-lg" href="<?= url('login') ?>">Entrar a mi cuenta <i class="bi bi-arrow-right ms-2"></i></a>
   </div>
-  <ol class="jornada" aria-label="Lo que puedes hacer en un día">
-    <li><time>07:00</time> Revisa tu horario y aula</li>
-    <li><time>10:30</time> Pide tu almuerzo por adelantado</li>
-    <li><time>13:00</time> Asiste a tu tutoría</li>
-    <li><time>18:00</time> Entrega tu tarea</li>
-  </ol>
+  <div class="muestra" aria-hidden="true">
+    <div class="muestra-cab"><strong>Hoy</strong><span>Ejemplo de un día</span></div>
+    <div class="muestra-fila"><time>07:00</time><span><b>Matemáticas</b>Aula 101</span><i class="bi bi-book"></i></div>
+    <div class="muestra-fila"><time>10:30</time><span><b>Recoge tu pedido</b>Galletas y agua</span><i class="bi bi-bag-check"></i></div>
+    <div class="muestra-fila"><time>13:00</time><span><b>Tutoría confirmada</b>Álgebra</span><i class="bi bi-chat-dots"></i></div>
+    <div class="muestra-fila"><time>18:00</time><span><b>Entrega de tarea</b>Falta subir tu archivo</span><i class="bi bi-upload"></i></div>
+  </div>
 </section>
-<section class="py-5">
-  <h2 class="h4 mb-3">Convocatorias y avisos</h2>
-  <?php $av = $convocatorias;
-  if (!$av) { echo '<p class="text-secondary">No hay convocatorias abiertas.</p>'; } ?>
-  <div class="row g-3"><?php foreach ($av as $a): ?>
-    <div class="col-md-6 col-lg-4"><article class="card h-100"><div class="card-body"><span class="badge text-bg-primary"><?= e(ucfirst($a['tipo'])) ?></span>
+<section class="bloque">
+  <h2>¿Qué puedes hacer?</h2>
+  <div class="perfiles">
+    <div><i class="bi bi-backpack2"></i><h3>Alumnos</h3><p>Consulta clases, entrega tareas, pide tutorías y compra en tiendas de compañeros.</p></div>
+    <div><i class="bi bi-easel2"></i><h3>Docentes</h3><p>Marca tus horas libres, crea tareas, califica y lleva tus tutorías.</p></div>
+    <div><i class="bi bi-building"></i><h3>Administrativos</h3><p>Arma horarios, publica avisos y sigue el avance de cada alumno.</p></div>
+  </div>
+</section>
+<section class="bloque">
+  <h2>Convocatorias abiertas</h2>
+  <?php if (!$convocatorias): ?><p class="text-secondary">No hay convocatorias por ahora.</p><?php endif ?>
+  <div class="row g-3"><?php foreach ($convocatorias as $a): ?>
+    <div class="col-md-6 col-lg-4"><article class="card h-100"><div class="card-body"><span class="etiqueta"><?= e(ucfirst($a['tipo'])) ?></span>
       <h3 class="h6 mt-2"><?= e($a['titulo']) ?></h3><p class="mb-1"><?= e(mb_strimwidth($a['contenido'], 0, 160, '…')) ?></p>
-      <?= $a['cierra'] ? '<small>Cierra: ' . fecha($a['cierra']) . '</small>' : '' ?></div></article></div>
+      <?php if ($a['cierra']): ?><small class="text-secondary">Cierra el <?= fecha($a['cierra']) ?></small><?php endif ?></div></article></div>
   <?php endforeach ?></div>
 </section>
+<footer class="pie">Plataforma Escolar · Versión de demostración con datos ficticios</footer>

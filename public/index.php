@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/../app/nucleo.php';
 require __DIR__ . '/../app/rutas.php';
+require __DIR__ . '/../app/ayudas.php';
 
 $depurar = cfg('APP_DEBUG') === '1';
 ini_set('display_errors', $depurar ? '1' : '0');
