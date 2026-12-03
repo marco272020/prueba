@@ -1,0 +1,7 @@
+{
+  "name": "Plataforma Escolar (demostración)",
+  "build": { "dockerfile": "../codespaces/Dockerfile" },
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "Plataforma Escolar", "onAutoForward": "openBrowser" } },
+  "postStartCommand": "bash codespaces/iniciar.sh"
+}
