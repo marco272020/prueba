@@ -1,13 +1,15 @@
 <div class="card mb-3"><div class="card-body">
   <h2 class="h5"><?= $ed ? 'Editar aviso' : 'Nuevo aviso' ?></h2>
-  <form method="post"><?= csrf() ?>
+  <form method="post" enctype="multipart/form-data"><?= csrf() ?>
     <?= campo('titulo', 'Título', 'text', $ed['titulo'] ?? '') ?>
     <?= campo('contenido', 'Contenido', 'textarea', $ed['contenido'] ?? '') ?>
     <?= lista('tipo', 'Tipo', $tipos, $ed['tipo'] ?? '') ?>
     <?= campo('cierra', 'Cierra el (opcional)', 'date', $ed['cierra'] ?? '', '') ?>
+    <?= campo_archivos() ?>
     <button class="btn btn-primary">Guardar</button>
   </form>
+  <?= $ed ? documentos_html('aviso', (int) $ed['id']) : '' ?>
 </div></div>
-<?php tabla(['Título', 'Tipo', 'Cierra', 'Estado', ''], array_map(fn($a) => [e($a['titulo']), e($tipos[$a['tipo']]), fecha($a['cierra']), $a['abierto'] ? 'Abierto' : 'Cerrado',
+<?php tabla(['Título', 'Tipo', 'Cierra', 'Estado', ''], array_map(fn($a) => [e($a['titulo']) . documentos_html('aviso', (int) $a['id']), e($tipos[$a['tipo']]), fecha($a['cierra']), $a['abierto'] ? 'Abierto' : 'Cerrado',
     '<a class="btn btn-sm btn-outline-primary" href="' . url($pagina, ['id' => $a['id']]) . '">Editar</a> '
     . boton('cerrar', $a['abierto'] ? 'Cerrar' : 'Abrir', ['id' => $a['id']], 'outline-secondary')], $avisos)) ?>

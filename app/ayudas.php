@@ -3,12 +3,16 @@
 function ayuda(string $pagina): string
 {
     return [
-        'dashboard' => 'Así va la escuela hoy.',
+        'dashboard' => 'Así va la universidad hoy.',
+        'seguridad' => 'Revisa anomalías y confirma que nadie alteró los registros.',
+        'emergencia' => 'Detén cualquier acción no deseada. Desde aquí no se ven datos personales.',
+        'documentos' => 'Reglamentos, formatos y material de clase.',
+        'kardex' => 'Tu carrera y tu promedio por materia.',
         'admins' => 'Crea cuentas de administradores y decide qué puede ver cada uno.',
         'auditoria' => 'Consulta quién hizo cada cambio y cuándo.',
         'supervision' => 'Revisa cualquier área sin modificar nada.',
-        'usuarios' => 'Da de alta alumnos y docentes. Recibirán un correo para crear su contraseña.',
-        'convocatorias' => 'Publica becas, programas y eventos. Se avisa a los alumnos por correo.',
+        'usuarios' => 'Da de alta estudiantes y docentes. Recibirán un correo para crear su contraseña.',
+        'convocatorias' => 'Publica becas, programas y eventos. Se avisa a los estudiantes por correo.',
         'agenda' => 'Agrega exámenes, entregas y días inhábiles del ciclo.',
         'servicio' => 'Valida reportes de horas y actualiza la titulación de cada alumno.',
         'control_tutorias' => 'Revisa si cada docente cumple sus horas de esta semana.',
@@ -19,7 +23,7 @@ function ayuda(string $pagina): string
         'internas' => 'Publica avisos, mantenimiento y torneos del campus.',
         'mi_horario' => 'Tus clases de la semana y tus próximas tutorías.',
         'disponibilidad' => 'Marca tus horas libres y guarda.',
-        'actividades' => 'Crea tareas y descarga lo que entregan tus alumnos.',
+        'actividades' => 'Crea tareas y descarga lo que entregan tus estudiantes.',
         'calificaciones' => 'Elige una actividad y califica. El alumno recibe un correo.',
         'mis_tutorias' => 'Confirma las tutorías y valida la asistencia cuando terminen.',
         'inicio' => 'Lo más importante de tu día.',

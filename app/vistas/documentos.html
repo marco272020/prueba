@@ -1,0 +1,7 @@
+<?php if ($puedeSubir && !$destinos): ?><div class="alert alert-info">Todavía no tienes grupos asignados.</div><?php elseif ($puedeSubir): ?>
+<div class="card mb-3"><div class="card-body"><h2 class="h5">Nuevo documento</h2><form method="post" enctype="multipart/form-data"><?= csrf() . campo('titulo', 'Título') . lista('para', 'Quién lo verá', $destinos) . campo_archivos('Documentos', true) ?><button class="btn btn-primary">Publicar</button></form></div></div>
+<?php endif ?>
+<?php if (!$secciones): ?><div class="vacio"><p class="text-secondary">Todavía no hay documentos.</p></div><?php endif ?>
+<?php foreach ($secciones as $s => $docs): ?>
+<div class="card mb-3"><div class="card-body"><h2 class="h5"><?= e($s) ?></h2><?= lista_documentos($docs) ?></div></div>
+<?php endforeach ?>

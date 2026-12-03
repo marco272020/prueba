@@ -1,12 +1,13 @@
 <?php
 if (!$asig) { echo '<div class="alert alert-info">Todavía no tienes clases asignadas.</div>'; } else { ?>
-<div class="card mb-3"><div class="card-body"><h2 class="h5">Nueva actividad</h2><form method="post"><?= csrf() . lista('clase', 'Clase', $asig)
+<div class="card mb-3"><div class="card-body"><h2 class="h5">Nueva actividad</h2><form method="post" enctype="multipart/form-data"><?= csrf() . lista('clase', 'Clase', $asig)
     . lista('tipo', 'Tipo', ['tarea' => 'Tarea', 'proyecto' => 'Proyecto', 'parcial' => 'Parcial']) . campo('titulo', 'Título') . campo('descripcion', 'Qué hay que hacer', 'textarea')
-    . campo('rubrica', 'Rúbrica (cómo se califica)', 'textarea', '', '') . campo('limite', 'Fecha límite', 'datetime-local') ?><button class="btn btn-primary">Crear</button></form></div></div>
+    . campo('rubrica', 'Rúbrica (cómo se califica)', 'textarea', '', '') . campo('limite', 'Fecha límite', 'datetime-local') . campo_archivos('Documentos para el grupo (opcional)') ?><button class="btn btn-primary">Crear</button></form></div></div>
 <?php }
 foreach ($misActividades as $a) {
-    echo '<div class="card mb-3"><div class="card-body"><h2 class="h6">' . e($a['titulo'] . ' · ' . $a['g']) . '</h2><p>Límite: ' . fecha($a['limite'], true) . ' · <a href="' . url('calificaciones', ['a' => $a['id']]) . '">Calificar</a></p>';
-    tabla(['Alumno', 'Entregó', 'Archivo'], array_map(fn($x) => [e($x['nombre']), fecha($x['fecha'], true), '<a href="' . url('descarga', ['id' => $x['id']]) . '">' . e($x['nombre_original']) . '</a>'],
+    echo '<div class="card mb-3"><div class="card-body"><h2 class="h6">' . e($a['titulo'] . ' · ' . $a['g']) . '</h2><p>Límite: ' . fecha($a['limite'], true) . ' · <a href="' . url('calificaciones', ['a' => $a['id']]) . '">Calificar</a></p>' . documentos_html('actividad', (int) $a['id'])
+        . '<details class="mb-3"><summary class="py-2">Agregar documento</summary><form method="post" enctype="multipart/form-data">' . csrf() . '<input type="hidden" name="accion" value="agregar"><input type="hidden" name="id" value="' . $a['id'] . '">' . campo_archivos('Documentos', true) . '<button class="btn btn-primary">Subir</button></form></details>';
+    tabla(['Estudiante', 'Entregó', 'Archivo'], array_map(fn($x) => [e($x['nombre']), fecha($x['fecha'], true), '<a href="' . url('descarga', ['id' => $x['id']]) . '">' . e($x['nombre_original']) . '</a>'],
         $entregas[$a['id']]), 'Sin entregas.');
     echo '</div></div>';
 }

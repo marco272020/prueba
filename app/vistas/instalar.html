@@ -4,5 +4,6 @@
 <?php if ($listo): ?><div class="alert alert-success">Listo. Borra INSTALL_KEY de .env y <a href="index.php">entra aquí</a>.</div>
 <?php else: ?><?= $msg ? '<div class="alert alert-danger">' . e($msg) . '</div>' : '' ?>
 <form method="post"><?= campo('llave', 'INSTALL_KEY de tu archivo .env', 'password') . campo('nombre', 'Nombre del coordinador') . campo('correo', 'Correo', 'email')
-  . campo('clave', 'Contraseña (12 o más)', 'password', '', 'required minlength="12"') . campo('periodo', 'Periodo escolar', 'text', 'Enero-Junio 2027') ?><button class="btn btn-success w-100">Instalar</button></form><?php endif ?>
+  . campo('correo_emergencia', 'Correo de la cuenta de emergencia', 'email') . campo('clave_emergencia', 'Contraseña de emergencia (12 o más, distinta)', 'password', '', 'required minlength="12"')
+  . campo('clave', 'Contraseña (12 o más)', 'password', '', 'required minlength="12"') . campo('periodo', 'Periodo académico', 'text', 'Enero-Junio 2027') ?><button class="btn btn-success w-100">Instalar</button></form><?php endif ?>
 </main></body></html>

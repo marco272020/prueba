@@ -1,5 +1,5 @@
 <div class="card"><div class="card-body p-4">
   <h1 class="h4 mb-4">Nueva contraseña</h1>
-  <form method="post"><?= csrf() . campo('clave', 'Mínimo 8 caracteres', 'password', '', 'required minlength="8" autocomplete="new-password"') ?>
+  <form method="post"><?= csrf() . campo('clave', 'Mínimo 10, con letras y números', 'password', '', 'required minlength="10" autocomplete="new-password"') ?>
     <button class="btn btn-primary w-100">Guardar</button></form>
 </div></div>

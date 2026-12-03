@@ -1,0 +1,6 @@
+<div class="row g-3 mb-4">
+  <div class="col-12 col-md-6"><div class="card h-100"><div class="card-body"><b><?= e($datos['carrera'] ?? 'Carrera por asignar') ?></b><br>Matrícula <?= e($datos['matricula']) ?><br><?= $datos['semestre'] ? 'Semestre ' . $datos['semestre'] : 'Semestre por asignar' ?> · Grupo <?= e($datos['grupo']) ?></div></div></div>
+  <div class="col-12 col-md-6"><div class="card h-100"><div class="card-body">Promedio actual<div class="numero"><?= $promedio === null ? '—' : number_format($promedio, 1) ?></div></div></div></div>
+</div>
+<?php tabla(['Materia', 'Créditos', 'Calificaciones', 'Promedio'], array_map(fn($m) => [e($m['nombre']), $m['creditos'], $m['n'], '<b>' . number_format((float) $m['promedio'], 1) . '</b>'], $materias), 'Todavía no tienes calificaciones.') ?>
+<p class="text-secondary mt-3">Promedio informativo. No sustituye un documento oficial.</p>

@@ -1,5 +1,5 @@
 <?php
-$cats = ['materias' => 'Materias', 'grupos' => 'Grupos', 'aulas' => 'Aulas', 'periodos' => 'Periodos'];
+$cats = ['carreras' => 'Carreras', 'materias' => 'Materias', 'grupos' => 'Grupos', 'aulas' => 'Aulas', 'periodos' => 'Periodos'];
 if (es_post()) {
     if ($accion === 'activar') {
         $id = entero('id', 1);
@@ -8,6 +8,9 @@ if (es_post()) {
             q('UPDATE periodos SET activo=(id=?)', [$id]);
             auditar('Periodo activado', "id $id");
         });
+    } elseif ($accion === 'creditos') {
+        q('UPDATE materias SET creditos=? WHERE id=?', [entero('creditos', 1, 30), entero('materia', 1)]);
+        auditar('Créditos de materia', 'id ' . entero('materia', 1) . ': ' . entero('creditos', 1, 30));
     } elseif ($accion === 'bloque') {
         $i = dia_valido('inicio', 'H:i');
         $f = dia_valido('fin', 'H:i');
@@ -18,7 +21,7 @@ if (es_post()) {
         auditar('Bloque creado', "$i-$f");
     } else {
         $c = opcion('cat', array_keys($cats));
-        $n = texto('nombre', 40);
+        $n = texto('nombre', $c === 'carreras' || $c === 'materias' ? 100 : 40);
         q("INSERT INTO $c (nombre) VALUES (?)", [$n]);
         auditar("Alta en $c", $n);
     }

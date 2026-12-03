@@ -83,9 +83,25 @@ const cuota = document.querySelector('input[name=cuota]');
 if (tipo && cuota) {
   const ajustar = () => {
     const alumno = tipo.value === 'alumno';
-    ['matricula', 'grupo_id'].forEach((n) => { document.querySelector(`[name=${n}]`).closest('.col-md-3').hidden = !alumno; });
+    ['matricula', 'grupo_id', 'carrera_id', 'semestre'].forEach((n) => { document.querySelector(`[name=${n}]`).closest('.col-md-3').hidden = !alumno; });
     cuota.closest('.col-md-3').hidden = alumno;
   };
   tipo.addEventListener('change', ajustar);
   ajustar();
 }
+
+// Subir documentos: muestra lo elegido y avisa si pesa de más.
+document.querySelectorAll('[data-subir]').forEach((zona) => {
+  const campo = zona.querySelector('input');
+  const lista = zona.querySelector('.elegidos');
+  const maximo = campo.multiple ? 3 : 1;
+  campo.addEventListener('change', () => {
+    const fs = [...campo.files];
+    const grande = fs.find((f) => f.size > 10 * 1024 * 1024);
+    const error = grande ? `${grande.name} pesa más de 10 MB.` : fs.length > maximo ? `Elige máximo ${maximo}.` : '';
+    campo.setCustomValidity(error);
+    lista.classList.toggle('mal', Boolean(error));
+    lista.textContent = error || fs.map((f) => f.name).join(', ');
+  });
+  ['dragover', 'dragleave', 'drop'].forEach((t) => campo.addEventListener(t, () => zona.classList.toggle('encima', t === 'dragover')));
+});

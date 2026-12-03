@@ -33,7 +33,7 @@ if (!$https && str_starts_with(cfg('APP_URL'), 'https://')) {
 if (!empty($_SESSION['uid']) && time() - ($_SESSION['visto'] ?? time()) > 7200) { $_SESSION = ['csrf' => bin2hex(random_bytes(32))]; }
 $_SESSION['visto'] = time();
 
-$publicas = ['portada' => 'Bienvenida', 'login' => 'Iniciar sesión', 'olvide' => 'Recuperar contraseña', 'nueva_clave' => 'Nueva contraseña'];
+$publicas = ['portada' => 'Bienvenida', 'verificar' => 'Verificación', 'login' => 'Iniciar sesión', 'olvide' => 'Recuperar contraseña', 'nueva_clave' => 'Nueva contraseña'];
 $pagina = is_string($_GET['p'] ?? null) ? $_GET['p'] : '';
 
 function mostrar(string $pagina, string $titulo, string $contenido): never
@@ -54,7 +54,20 @@ function mensaje_duplicado(string $m): string
 }
 
 try {
+    vigilar_entrada();
+    if (es_post() && !$_POST && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) { throw new Aviso('Los archivos pesan demasiado. Sube menos a la vez.'); }
     if (es_post()) { revisar_csrf(); }
+    // Bloqueo de emergencia.
+    $esEmergencia = (usuario()['rol'] ?? '') === 'emergencia';
+    if (modo() === 'total' && usuario() && !$esEmergencia) {
+        $_SESSION = ['csrf' => bin2hex(random_bytes(32))];
+        $_SESSION['flash'][] = ['danger', 'El portal está cerrado temporalmente por seguridad.'];
+        header('Location: ' . url('login'));
+        exit;
+    }
+    if (modo() !== 'normal' && es_post() && !$esEmergencia && !in_array($pagina, ['login', 'verificar', 'salir'], true)) {
+        throw new Aviso('El portal está en solo lectura por seguridad. No se guardó ningún cambio.');
+    }
 
     if ($pagina === 'salir' && es_post()) {
         $_SESSION = [];
@@ -67,10 +80,16 @@ try {
         if (usuario()) { ir(inicio_de()); }
         $titulo = $publicas[$pagina];
     } else {
-        if (!usuario()) { ir('login'); }
+        // Los documentos de convocatorias abiertas se pueden bajar sin cuenta.
+        $visita = !usuario() && $pagina === 'documento' && !es_post();
+        if (!usuario() && !$visita) { ir('login'); }
         if (!isset(rutas()[$pagina])) { http_response_code(404); mostrar($pagina, 'Página no encontrada', '<p>Esa página no existe.</p>'); }
-        if (!puede($pagina)) { http_response_code(403); mostrar($pagina, 'Acceso denegado', '<p>Tu perfil no puede entrar aquí.</p>'); }
+        if (!$visita && !puede($pagina)) { acceso_prohibido($pagina); http_response_code(403); mostrar($pagina, 'Acceso denegado', '<p>Tu perfil no puede entrar aquí.</p>'); }
         $titulo = rutas()[$pagina]['titulo'];
+        $exige = cfg('REQUIRE_2FA', str_starts_with(cfg('APP_URL'), 'https://') ? '1' : '0') === '1';
+        if ($exige && !$visita && $pagina !== 'perfil' && in_array(usuario()['rol'], ROLES_ADMIN, true) && !usuario()['totp']) {
+            ir('perfil', 'Antes de seguir, activa la verificación en dos pasos.');
+        }
     }
     ob_start();
     $accion = is_string($_POST['accion'] ?? null) ? $_POST['accion'] : '';

@@ -6,6 +6,7 @@ if (es_post()) {
         transaccion(function () use ($al, $m) {
             mover_saldo((int) $al['id'], $m, 'Recarga de saldo de prueba');
             auditar('Recarga de saldo', "{$al['nombre']}: $m");
+            if ((float) $m >= 2000) { alerta('Recarga de saldo grande', 'media', "{$al['nombre']}: $m, por " . usuario()['nombre'], yo()); }
         });
         ir('fondos', 'Saldo agregado a ' . $al['nombre'] . '.');
     }

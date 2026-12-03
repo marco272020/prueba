@@ -1,0 +1,16 @@
+<div class="estado estado-<?= modo() ?>"><i class="bi bi-<?= modo() === 'normal' ? 'shield-check' : 'shield-lock-fill' ?>"></i>
+  <div><b><?= $nombres[modo()] ?></b><br><?= ['normal' => 'Todos pueden trabajar con normalidad.', 'lectura' => 'Todos pueden ver, pero nadie puede cambiar nada.', 'total' => 'Solo puede entrar la cuenta de emergencia.'][modo()] ?></div></div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body"><h2 class="h5">Detener o reabrir el portal</h2>
+    <form method="post" data-confirmar="¿Cambiar el estado de todo el portal?"><?= csrf() ?><input type="hidden" name="accion" value="modo">
+      <?= lista('modo', 'Qué quieres hacer', ['lectura' => 'Solo lectura: nadie cambia nada', 'total' => 'Cerrar: sacar a todos', 'normal' => 'Reabrir: volver a lo normal'], modo() === 'normal' ? 'lectura' : 'normal') . campo('motivo', 'Motivo') . campo('clave_actual', 'Tu contraseña', 'password') ?>
+      <button class="btn btn-danger">Aplicar</button></form></div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body"><h2 class="h5">Bloquear una cuenta</h2>
+    <form method="post"><?= csrf() . campo('correo', 'Correo de la cuenta', 'email') . campo('clave_actual', 'Tu contraseña', 'password') ?>
+      <button class="btn btn-danger" name="accion" value="bloquear">Bloquear</button> <button class="btn btn-outline-primary" name="accion" value="desbloquear">Desbloquear</button></form>
+    <?php foreach ($bloqueadas as $b): ?><p class="mt-2 mb-0"><i class="bi bi-lock-fill"></i> <?= e($b['nombre'] . ' · ' . $b['correo']) ?> <?= $b['bloqueado'] ? '' : '(hasta ' . fecha($b['suspendido_hasta'], true) . ')' ?></p><?php endforeach ?></div></div></div>
+</div>
+<div class="card my-3"><div class="card-body"><h2 class="h5">Cerrar todas las sesiones</h2><p>Saca a todos. Cada persona tendrá que volver a entrar.</p>
+  <form method="post" data-confirmar="¿Cerrar todas las sesiones?"><?= csrf() ?><input type="hidden" name="accion" value="sesiones"><?= campo('clave_actual', 'Tu contraseña', 'password') ?><button class="btn btn-outline-danger">Cerrar sesiones</button></form></div></div>
+<h2 class="h5">Alertas</h2>
+<?php require __DIR__ . '/_alertas.html' ?>

@@ -1,5 +1,5 @@
 <section class="saludo">
-  <div><h2>Hola, <?= e(usuario()['nombre']) ?></h2>
+  <div><h2>Bienvenido a tu universidad, <?= e(usuario()['nombre']) ?></h2>
     <p><?= $pend ? 'Tu próxima entrega es <b>' . e($pend[0]['titulo']) . '</b>, el ' . fecha($pend[0]['limite'], true) . '.' : 'No tienes tareas pendientes.' ?></p></div>
   <a class="btn btn-light" href="<?= url('tareas') ?>">Ver mis tareas</a>
 </section>
@@ -7,14 +7,14 @@
   <a href="<?= url('horario') ?>"><i class="bi bi-calendar3"></i><b>Mi horario</b><span><?= $clasesHoy ? $clasesHoy . ' clases hoy' : 'Sin clases hoy' ?></span></a>
   <a href="<?= url('tutorias') ?>"><i class="bi bi-chat-dots"></i><b>Tutorías</b><span>Agendar una hora</span></a>
   <a href="<?= url('tienda') ?>"><i class="bi bi-cart3"></i><b>Tienda</b><span>Saldo: <?= dinero($saldo) ?></span></a>
-  <a href="<?= url('mi_servicio') ?>"><i class="bi bi-mortarboard"></i><b>Servicio social</b><span><?= $horasServicio ?> horas validadas</span></a>
+  <a href="<?= url('kardex') ?>"><i class="bi bi-journal-bookmark"></i><b>Mi kárdex</b><span>Servicio: <?= $horasServicio ?> h</span></a>
 </div>
 <div class="row g-4">
   <div class="col-lg-7"><h2 class="h5">Avisos</h2>
     <?php if (!$avisos): ?><p class="text-secondary">No hay avisos nuevos.</p><?php endif ?>
     <?php foreach ($avisos as $a): ?>
       <article class="card mb-3"><div class="card-body"><span class="etiqueta"><?= e(ucfirst($a['tipo'])) ?></span>
-        <h3 class="h6 mt-2"><?= e($a['titulo']) ?></h3><p class="mb-1"><?= nl2br(e($a['contenido'])) ?></p>
+        <h3 class="h6 mt-2"><?= e($a['titulo']) ?></h3><p class="mb-1"><?= nl2br(e($a['contenido'])) ?></p><?= documentos_html('aviso', (int) $a['id']) ?>
         <?php if ($a['cierra']): ?><small class="text-secondary">Cierra el <?= fecha($a['cierra']) ?></small><?php endif ?></div></article>
     <?php endforeach ?></div>
   <div class="col-lg-5">

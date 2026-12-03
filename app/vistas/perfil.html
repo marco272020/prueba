@@ -2,13 +2,25 @@
   <div class="col-12 col-lg-6"><div class="card"><div class="card-body">
     <h2 class="h5">Mis datos</h2><p><?= e($u['nombre']) ?><?= $u['matricula'] ? ' · Matrícula ' . e($u['matricula']) : '' ?></p>
     <form method="post"><?= csrf() ?><input type="hidden" name="accion" value="datos">
-      <?= campo('correo', 'Correo para recibir avisos', 'email', $u['correo']) . campo('telefono', 'Teléfono (opcional)', 'tel', $u['telefono'], '')
+      <?= campo('correo', 'Correo para recibir avisos', 'email', $u['correo']) . campo('telefono', 'Teléfono (opcional)', 'tel', descifrar($u['telefono']), '')
         . campo('clave_actual', 'Contraseña actual', 'password') ?><button class="btn btn-primary">Guardar</button></form>
   </div></div></div>
   <div class="col-12 col-lg-6"><div class="card"><div class="card-body">
     <h2 class="h5">Cambiar contraseña</h2>
     <form method="post"><?= csrf() ?><input type="hidden" name="accion" value="clave">
-      <?= campo('clave_actual', 'Contraseña actual', 'password') . campo('clave_nueva', 'Nueva (mínimo 8)', 'password', '', 'required minlength="8"') ?>
+      <?= campo('clave_actual', 'Contraseña actual', 'password') . campo('clave_nueva', 'Nueva (10 o más, con letras y números)', 'password', '', 'required minlength="10"') ?>
       <button class="btn btn-primary">Cambiar</button></form>
   </div></div></div>
 </div>
+<div class="card mt-3"><div class="card-body"><h2 class="h5">Verificación en dos pasos</h2>
+<?php if ($u['totp']): ?>
+  <p>Activada. Al entrar pedimos un código de tu teléfono.</p>
+  <details><summary class="py-2">Desactivar</summary><form method="post"><?= csrf() ?><input type="hidden" name="accion" value="totp_quitar"><?= campo('codigo', 'Código', 'text', '', 'required inputmode="numeric" maxlength="6"') . campo('clave_actual', 'Contraseña', 'password') ?><button class="btn btn-outline-danger">Desactivar</button></form></details>
+<?php elseif (!empty($_SESSION['totp_nuevo'])): ?>
+  <p>En Google Authenticator u otra app de códigos, elige "Ingresar clave de configuración" y escribe:</p>
+  <p class="fs-5"><code><?= e(implode(' ', str_split($_SESSION['totp_nuevo'], 4))) ?></code></p>
+  <form method="post"><?= csrf() ?><input type="hidden" name="accion" value="totp_confirmar"><?= campo('codigo', 'Código de 6 números', 'text', '', 'required inputmode="numeric" maxlength="6" autocomplete="one-time-code"') ?><button class="btn btn-primary">Activar</button></form>
+<?php else: ?>
+  <p>Protege tu cuenta aunque alguien conozca tu contraseña.</p>
+  <form method="post"><?= csrf() ?><input type="hidden" name="accion" value="totp_iniciar"><?= campo('clave_actual', 'Contraseña', 'password') ?><button class="btn btn-primary">Configurar</button></form>
+<?php endif ?></div></div>

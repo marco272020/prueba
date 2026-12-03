@@ -1,8 +1,8 @@
 <div class="card"><div class="card-body p-4 p-sm-5">
   <h1 class="h3">Hola de nuevo</h1>
-  <p class="text-secondary mb-4">Entra con tu correo escolar.</p>
+  <p class="text-secondary mb-4">Entra con tu correo universitario.</p>
   <form method="post"><?= csrf() ?>
-    <?= campo('correo', 'Correo', 'email', '', 'required autofocus autocomplete="username" placeholder="nombre@escuela.mx"') ?>
+    <?= campo('correo', 'Correo', 'email', '', 'required autofocus autocomplete="username" placeholder="nombre@universidad.mx"') ?>
     <?= campo('clave', 'Contraseña', 'password', '', 'required autocomplete="current-password"') ?>
     <button class="btn btn-primary w-100">Entrar</button>
   </form>

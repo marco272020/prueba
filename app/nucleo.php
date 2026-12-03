@@ -16,3 +16,5 @@ require __DIR__ . '/nucleo/sesion.php';
 require __DIR__ . '/nucleo/servicios.php';
 require __DIR__ . '/nucleo/escuela.php';
 require __DIR__ . '/nucleo/componentes.php';
+require __DIR__ . '/nucleo/seguridad.php';
+require __DIR__ . '/nucleo/documentos.php';

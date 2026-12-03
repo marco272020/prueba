@@ -3,8 +3,17 @@ declare(strict_types=1);
 
 function auditar(string $accion, string $detalle = ''): void
 {
-    q('INSERT INTO auditoria (usuario_id, accion, detalle) VALUES (?,?,?)',
-        [usuario()['id'] ?? null, $accion, mb_substr($detalle, 0, 500)]);
+    $a = ['usuario_id' => usuario()['id'] ?? null, 'accion' => $accion, 'detalle' => mb_substr($detalle, 0, 500), 'fecha' => date('Y-m-d H:i:s')];
+    $guardar = function () use ($a): void {
+        q('INSERT INTO auditoria (usuario_id, accion, detalle, fecha) VALUES (?,?,?,?)', array_values($a));
+        $a['id'] = (int) db()->lastInsertId();
+        q('UPDATE auditoria SET firma=? WHERE id=?', [firmar_auditoria($a), $a['id']]);
+        sumar_auditoria();
+    };
+    db()->inTransaction() ? $guardar() : transaccion($guardar);
+    if ($a['usuario_id'] && contar_evento('accion', 'u' . $a['usuario_id'], 5) >= (int) cfg('ALERTA_ACCIONES', '60')) {
+        alerta('Demasiados cambios en poco tiempo', 'alta', usuario()['nombre'] . ' hizo muchos cambios en 5 minutos.', (int) $a['usuario_id']);
+    }
 }
 
 function correo(string $para, string $asunto, string $cuerpo): void

@@ -2,10 +2,12 @@
   <form method="post" class="row"><?= csrf() ?><input type="hidden" name="accion" value="guardar">
     <div class="col-md-6"><?= campo('nombre', 'Nombre', 'text', $ed['nombre'] ?? '') ?></div>
     <div class="col-md-6"><?= campo('correo', 'Correo', 'email', $ed['correo'] ?? '') ?></div>
-    <div class="col-md-3"><?= lista('rol', 'Tipo', ['alumno' => 'Alumno', 'docente' => 'Docente'], $ed['rol'] ?? '', $ed ? 'disabled' : 'required') ?></div>
+    <div class="col-md-3"><?= lista('rol', 'Tipo', ['alumno' => 'Estudiante', 'docente' => 'Docente'], $ed['rol'] ?? '', $ed ? 'disabled' : 'required') ?></div>
     <div class="col-md-3"><?= campo('matricula', 'Matrícula (alumno)', 'text', $ed['matricula'] ?? '', '') ?></div>
     <div class="col-md-3"><?= lista('grupo_id', 'Grupo (alumno)', ['' => 'Elige'] + $grupos, $ed['grupo_id'] ?? '', '') ?></div>
     <div class="col-md-3"><?= campo('cuota', 'Tutorías por semana (docente)', 'number', $ed['cuota_tutorias'] ?? 0, 'min="0" max="40"') ?></div>
+    <div class="col-md-3"><?= lista('carrera_id', 'Carrera', ['' => 'Elige'] + $carreras, $ed['carrera_id'] ?? '', '') ?></div>
+    <div class="col-md-3"><?= campo('semestre', 'Semestre', 'number', $ed['semestre'] ?? '', 'min="1" max="14"') ?></div>
     <div><button class="btn btn-primary">Guardar</button></div></form></div></div>
 <?php tabla(['Nombre', 'Correo', 'Tipo', 'Matrícula / cuota', 'Estado', ''], array_map(fn($u) => [e($u['nombre']), e($u['correo']), e(ucfirst($u['rol'])),
     $u['rol'] === 'alumno' ? e($u['matricula'] . ' · ' . $u['grupo']) : e($u['cuota_tutorias'] . ' h/semana'), $u['activo'] ? 'Activo' : 'De baja',

@@ -20,24 +20,29 @@ if (es_post()) {
     $al = $rol === 'alumno';
     $mat = $al ? texto('matricula', 20) : null;
     $gr = $al ? entero('grupo_id', 1) : null;
+    $car = $al && !empty($_POST['carrera_id']) ? entero('carrera_id', 1) : null;
+    $sem = $al && !empty($_POST['semestre']) ? entero('semestre', 1, 14) : null;
     $cuota = $al ? 0 : entero('cuota', 0, 40);
-    transaccion(function () use ($ed, $n, $c, $rol, $mat, $gr, $cuota, $al) {
+    transaccion(function () use ($ed, $n, $c, $rol, $mat, $gr, $cuota, $al, $car, $sem) {
         if ($ed) {
             q('UPDATE usuarios SET nombre=?, correo=?, matricula=?, grupo_id=?, cuota_tutorias=? WHERE id=?', [$n, $c, $mat, $gr, $cuota, $ed['id']]);
+            q('UPDATE usuarios SET carrera_id=?, semestre=? WHERE id=?', [$car, $sem, $ed['id']]);
             auditar('Edición de usuario', $n);
             return;
         }
         q('INSERT INTO usuarios (nombre, correo, clave, rol, matricula, grupo_id, cuota_tutorias) VALUES (?,?,?,?,?,?,?)',
             [$n, $c, password_hash(bin2hex(random_bytes(20)), PASSWORD_DEFAULT), $rol, $mat, $gr, $cuota]);
         $id = (int) db()->lastInsertId();
+        q('UPDATE usuarios SET carrera_id=?, semestre=? WHERE id=?', [$car, $sem, $id]);
         if ($al) {
             q('INSERT INTO servicio_social (alumno_id) VALUES (?)', [$id]);
             q('INSERT INTO carteras (usuario_id) VALUES (?)', [$id]);
         }
-        enviar_enlace_clave(['id' => $id, 'nombre' => $n, 'correo' => $c], 4320, 'Tu cuenta escolar');
+        enviar_enlace_clave(['id' => $id, 'nombre' => $n, 'correo' => $c], 4320, 'Tu cuenta universitaria');
         auditar('Alta de usuario', "$n ($rol)");
     });
     ir('usuarios', 'Usuario guardado.');
 }
 $grupos = opciones('SELECT id, nombre FROM grupos ORDER BY nombre');
 $usuarios = filas("SELECT u.*, g.nombre grupo FROM usuarios u LEFT JOIN grupos g ON g.id=u.grupo_id WHERE u.rol IN ('alumno','docente') ORDER BY u.rol DESC, u.nombre");
+$carreras = opciones('SELECT id, nombre FROM carreras ORDER BY nombre');

@@ -13,7 +13,7 @@ if (!$t || $t['estado'] === 'rechazada'): ?>
 <div><label class="casilla"><input type="checkbox" name="activo" <?= $p['activo'] ? 'checked' : '' ?>> A la venta</label><button class="btn btn-sm btn-primary">Guardar</button></div></form></div></div>
 <?php endforeach ?>
 <h3 class="h5 mt-4">Pedidos recibidos</h3>
-<?php tabla(['Pedido', 'Alumno', 'Productos', 'Total', 'Recoger', 'Estado', ''], array_map(fn($p) => ['#' . $p['id'], e($p['nombre']), e($p['det']), dinero($p['total']), fecha($p['recoger'], true), insignia($p['estado']),
+<?php tabla(['Pedido', 'Estudiante', 'Productos', 'Total', 'Recoger', 'Estado', ''], array_map(fn($p) => ['#' . $p['id'], e($p['nombre']), e($p['det']), dinero($p['total']), fecha($p['recoger'], true), insignia($p['estado']),
     ($p['estado'] === 'pagado' ? boton('pedido', 'Listo', ['id' => $p['id'], 'estado' => 'listo']) : '') . ($p['estado'] === 'listo' ? boton('pedido', 'Entregado', ['id' => $p['id'], 'estado' => 'entregado'], 'success') : '')
     . (in_array($p['estado'], ['pagado', 'listo'], true) ? boton('pedido', 'Cancelar', ['id' => $p['id'], 'estado' => 'cancelado'], 'outline-danger', '¿Cancelar y devolver el saldo?') : '')],
     $pedidos));

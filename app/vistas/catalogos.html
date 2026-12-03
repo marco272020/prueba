@@ -2,9 +2,11 @@
 <?php foreach ($cats as $k => $t): ?>
   <div class="col-md-6"><div class="card h-100"><div class="card-body"><h2 class="h5"><?= $t ?></h2>
     <form method="post"><?= csrf() ?><input type="hidden" name="cat" value="<?= $k ?>"><?= campo('nombre', 'Nombre') ?><button class="btn btn-sm btn-primary">Agregar</button></form>
-    <ul class="mt-3"><?php foreach ($listas[$k] as $x): ?><li><?= e($x['nombre']) ?>
+    <ul class="mt-3"><?php foreach ($listas[$k] as $x): ?><li><?= e($x['nombre']) . ($k === 'materias' ? ' · ' . $x['creditos'] . ' créditos' : '') ?>
       <?= $k === 'periodos' ? ($x['activo'] ? '(activo)' : boton('activar', 'Activar', ['id' => $x['id']], 'outline-primary')) : '' ?></li><?php endforeach ?></ul></div></div></div>
 <?php endforeach ?>
+  <div class="col-md-6"><div class="card h-100"><div class="card-body"><h2 class="h5">Cambiar créditos</h2>
+    <form method="post"><?= csrf() ?><input type="hidden" name="accion" value="creditos"><?= lista('materia', 'Materia', array_column($listas['materias'], 'nombre', 'id')) . campo('creditos', 'Créditos', 'number', '6', 'required min="1" max="30"') ?><button class="btn btn-sm btn-primary">Guardar</button></form></div></div></div>
   <div class="col-md-6"><div class="card h-100"><div class="card-body"><h2 class="h5">Bloques de hora</h2>
     <form method="post"><?= csrf() ?><input type="hidden" name="accion" value="bloque"><?= campo('inicio', 'Empieza', 'time') . campo('fin', 'Termina', 'time') ?><button class="btn btn-sm btn-primary">Agregar</button></form>
     <ul class="mt-3"><?php foreach ($bloques as $b): ?><li><?= hora($b['inicio']) . ' – ' . hora($b['fin']) ?></li><?php endforeach ?></ul></div></div></div>

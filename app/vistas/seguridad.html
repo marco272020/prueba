@@ -1,0 +1,13 @@
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">Alertas sin atender<div class="numero"><?= count(array_filter($alertas, fn($a) => !$a['atendida'])) ?></div></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">Historial<div class="numero fs-4"><?= $alterados || $faltan ? 'Alterado' : 'Íntegro' ?></div><?= $alterados ? 'Registros: ' . e(implode(', ', array_slice($alterados, 0, 10))) : ($faltan ? 'Alguien borró registros.' : 'Nadie ha modificado los registros.') ?></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">Estado del portal<div class="numero fs-4"><?= ['normal' => 'Abierto', 'lectura' => 'Solo lectura', 'total' => 'Cerrado'][modo()] ?></div></div></div></div>
+</div>
+<?php if ($sin2fa): ?><div class="alert alert-warning">Sin verificación en dos pasos: <?= e(implode(', ', array_column($sin2fa, 'nombre'))) ?>. Se activa en Mi perfil.</div><?php endif ?>
+<h2 class="h5">Alertas</h2>
+<?php require __DIR__ . '/_alertas.html' ?>
+<?php if ($con2fa): ?>
+<h2 class="h5 mt-4">Alguien perdió su teléfono</h2>
+<div class="card"><div class="card-body"><form method="post"><?= csrf() ?><input type="hidden" name="accion" value="quitar2fa">
+  <?= lista('id', 'Cuenta', array_column($con2fa, 'nombre', 'id')) . campo('clave_actual', 'Tu contraseña', 'password') ?><button class="btn btn-outline-danger">Retirar verificación</button></form></div></div>
+<?php endif ?>

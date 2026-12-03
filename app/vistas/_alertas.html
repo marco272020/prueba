@@ -1,0 +1,7 @@
+<?php tabla(['Fecha', 'Qué pasó', 'Gravedad', 'Cuenta', 'Origen', ''], array_map(fn($a) => [
+    fecha($a['fecha'], true),
+    '<b>' . e($a['tipo']) . '</b><br>' . e($a['detalle']) . ($a['veces'] > 1 ? ' (' . $a['veces'] . ' veces)' : ''),
+    '<span class="badge text-bg-' . (['critica' => 'danger', 'alta' => 'danger', 'media' => 'warning', 'baja' => 'info'][$a['gravedad']]) . '">' . e(['critica' => 'Crítica'][$a['gravedad']] ?? ucfirst($a['gravedad'])) . '</span>',
+    e($a['nombre'] ?? '—'), e($a['ip']),
+    $a['atendida'] ? 'Atendida' : boton('atender', 'Marcar atendida', ['id' => $a['id']], 'outline-primary'),
+], $alertas), 'No hay anomalías.') ?>
