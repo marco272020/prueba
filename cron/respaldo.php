@@ -25,5 +25,6 @@ db()->commit();
 $poner("SET FOREIGN_KEY_CHECKS=1;\n");
 fclose($f);
 rename($destino . '.parcial', $destino);
+@chmod($destino, 0600);
 foreach (array_slice(array_reverse(glob("$dir/*.sql")), 14) as $viejo) { unlink($viejo); }
 echo basename($destino), "\n";

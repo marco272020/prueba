@@ -1,4 +1,4 @@
-# Plataforma Escolar
+# Portal Universitario
 
 ## Publicarla en internet
 
@@ -13,12 +13,13 @@
    - `INSTALL_KEY`: una clave inventada de 16 caracteres o más
    - `MAIL_MODE=smtp` y los demás datos `MAIL_` que te da tu correo
    - Si una clave tiene símbolos, ponla entre comillas. Si tiene comillas, cámbiala.
-5. Activa HTTPS. Abre `https://tudominio.com/instalar.php` y crea al coordinador.
+5. Activa HTTPS. Abre `https://tudominio.com/instalar.php` y crea al coordinador y la cuenta de emergencia.
 6. Borra el valor de `INSTALL_KEY` en `.env`.
 7. En cron agrega (cambia la ruta):
    - Cada minuto: `php /ruta/cron/enviar_correos.php`
+   - Cada hora: `php /ruta/cron/vigilar.php`
    - Cada día: `php /ruta/cron/respaldo.php`
-8. Descarga seguido `storage/respaldos` y `storage/entregas` a otro lugar.
+8. Descarga seguido `storage/respaldos`, `storage/entregas` y `storage/documentos` a otro lugar.
 9. Entra y prueba "Olvidé mi contraseña". Si llega el correo, todo quedó bien.
 
 Si ves que la página se recarga sin fin y usas un servicio como Cloudflare, agrega `TRUST_PROXY=1` a `.env`.
@@ -26,10 +27,30 @@ Si ves que la página se recarga sin fin y usas un servicio como Cloudflare, agr
 ## Qué hacer al entrar por primera vez
 
 1. El coordinador crea las cuentas de Vinculación y Administración.
-2. Administración crea materias, grupos y aulas.
+2. Administración crea carreras, materias, grupos y aulas.
 3. Vinculación crea docentes y alumnos. Cada uno recibe un correo para crear su contraseña.
 4. Los docentes marcan su disponibilidad y Administración arma y publica los horarios.
 
+## Seguridad
+
+**Alertas.** Aparecen en la campana de Coordinación y Emergencia. Para recibirlas por correo, escribe tu correo en `ALERT_EMAIL` y configura los datos `MAIL_` en `.env`. También deben estar activos los cron.
+
+**Cuenta de emergencia.** Puede poner el portal en solo lectura, cerrarlo, bloquear cuentas y cerrar sesiones. No ve datos personales y nadie más puede apagarla desde el portal. Usa un correo y una contraseña distintos, y guárdalos fuera de la computadora.
+
+**Verificación en dos pasos.** Se activa en Mi perfil. Con HTTPS es obligatoria para las cuentas administrativas. Para pedirla también en pruebas, agrega `REQUIRE_2FA=1` a `.env`.
+
+**Llave secreta.** `storage/app.key` descifra teléfonos y códigos. Guarda una copia aparte de los respaldos y no la subas a GitHub. Sin ella no se pueden recuperar esos datos.
+
+**Límites.** Ningún sistema es invulnerable. Quien controle el servidor podría saltarse estas medidas.
+
+## Actualizar una instalación anterior
+
+Haz un respaldo y después corre, desde la carpeta del proyecto:
+
+- Demostración: `php actualizar.php --demo`
+- Página real: `php actualizar.php --emergencia=otro-correo@tudominio.com`
+
+No borra datos.
 ## Dónde está cada cosa
 
 | Carpeta | Qué contiene |
@@ -48,7 +69,7 @@ Los HTML no se abren con doble clic: necesitan que PHP les pase los datos.
 ## Mostrarla gratis con GitHub Codespaces
 
 1. En GitHub crea un repositorio **privado**.
-2. Con **Add file > Upload files**, sube todo lo que está dentro de esta carpeta, incluida `.devcontainer`. **No subas `.env`.**
+2. Con **Add file > Upload files**, sube todo lo que está dentro de esta carpeta, menos `.env`. Si el navegador omite `.devcontainer`, crea `.devcontainer/devcontainer.json` con **Add file > Create new file** y pega su contenido.
 3. Abre **Code > Codespaces > Create codespace**. La primera vez tarda varios minutos.
 4. En la pestaña **Ports**, abre el puerto 8000.
 5. Para compartirla, haz clic derecho en el puerto y elige **Port Visibility > Public**.
@@ -64,6 +85,7 @@ Estas cuentas no existen en la página publicada.
 | Coordinador | coordinador@ejemplo.test |
 | Vinculación | vinculacion@ejemplo.test |
 | Administración | administracion@ejemplo.test |
+| Emergencia | emergencia@ejemplo.test |
 | Docente | docente@ejemplo.test |
-| Alumno | alumno@ejemplo.test |
-| Alumno con tienda | alumno2@ejemplo.test |
+| Estudiante | alumno@ejemplo.test |
+| Estudiante con tienda | alumno2@ejemplo.test |
